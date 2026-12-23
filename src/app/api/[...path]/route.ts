@@ -85,10 +85,8 @@ export async function GET(req: NextRequest) {
         products: s.products.map((p) => ({
           ...p,
           slot: p.variants ? p.slot : -1,
-          image:
-            p.image.startsWith("/") && !existsSync("public" + p.image)
-              ? ""
-              : p.image,
+          // Static files are served separately from the API on Vercel.
+          image: p.image || initial.find((item) => item.id === p.id)?.image || "",
         })),
         orders: token
           ? s.orders.filter((o) => o.owner === hash(token)).map(safe)
